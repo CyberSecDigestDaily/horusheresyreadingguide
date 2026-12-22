@@ -1,4 +1,4 @@
-/* Horus Heresy Reading Guide 4.0.0: the books.
+/* Horus Heresy Reading Guide 4.0.1: the books.
    Edit this file to change the guide, then run: node tools/release.mjs <new version>
 
    PHASES   the parts, in order

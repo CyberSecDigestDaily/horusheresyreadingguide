@@ -1,4 +1,4 @@
-/* Horus Heresy Reading Guide 4.0.0: runs before the page draws. */
+/* Horus Heresy Reading Guide 4.0.1: runs before the page draws. */
 (function () {
   'use strict';
   // Use the saved theme straight away, so the page never flashes the wrong one.

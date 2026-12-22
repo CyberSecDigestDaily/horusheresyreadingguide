@@ -1,5 +1,5 @@
-/* Horus Heresy Reading Guide 4.0.0: the page. The books themselves are in books.js. */
-import { PHASES, BOOKS, RG_ACTS, CORE_RG, ORDER } from './books.js?v=4.0.0';
+/* Horus Heresy Reading Guide 4.0.1: the page. The books themselves are in books.js. */
+import { PHASES, BOOKS, RG_ACTS, CORE_RG, ORDER } from './books.js?v=4.0.1';
 
 /* =====================================================================
    HELPERS
@@ -186,7 +186,8 @@ function lostTouch(e) {
 function connect() {
   if (!on || live || document.hidden || !navigator.onLine) return;
   const ws = live = new WebSocket(`${location.origin.replace(/^http/, 'ws')}/api/live`);
-  ws.onopen = () => { liveTry = 0; sync(); clearInterval(pingTimer); pingTimer = setInterval(() => { if (ws.readyState === 1) ws.send('ping'); }, 45e3); };
+  let opened = false;
+  ws.onopen = () => { opened = true; liveTry = 0; sync(); clearInterval(pingTimer); pingTimer = setInterval(() => { if (ws.readyState === 1) ws.send('ping'); }, 45e3); };
   ws.onmessage = (e) => {
     if (e.data === 'pong') return;
     let j; try { j = JSON.parse(e.data); } catch { return; }
@@ -196,6 +197,7 @@ function connect() {
     if (live !== ws) return;
     live = null; clearInterval(pingTimer);
     if (e.code === 4401 || e.code === 4410) { sync(); return; }      // the server's answer says which it was
+    if (!opened && !liveTry) sync();                                 // turned away at the door: find out why
     clearTimeout(liveTimer);
     liveTimer = setTimeout(connect, Math.min(1e3 * 2 ** liveTry++, 6e4));
   };
@@ -500,7 +502,7 @@ function signedInPanel() {
 }
 function installPanel() {
   if (standalone || !(iOS || installPrompt)) return '';
-  return `<div class="panel install"><img src="icons/icon-192.png?v=4.0.0" width="92" height="92" alt=""><h2>Put it on your home screen</h2><div>` +
+  return `<div class="panel install"><img src="icons/icon-192.png?v=4.0.1" width="92" height="92" alt=""><h2>Put it on your home screen</h2><div>` +
     (installPrompt ? `<p>It opens like an app and works offline.</p><div class="btns">${btn('install', 'Install', 'primary')}</div>`
       : '<p>In Safari, tap <b>Share</b> (it can be behind the ••• button), then <b>Add to Home Screen</b>. It opens like an app and works offline. Sign in once inside it.</p>') + '</div></div>';
 }

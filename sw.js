@@ -1,6 +1,6 @@
-/* Horus Heresy Reading Guide 4.0.0: offline copy.
+/* Horus Heresy Reading Guide 4.0.1: offline copy.
    Each version keeps one complete, matching set of files, so the app opens instantly and works offline. */
-const VERSION = '4.0.0';
+const VERSION = '4.0.1';
 const CACHE = 'hhrg-' + VERSION;
 const v = (file) => `${file}?v=${VERSION}`;
 const CODE = ['./', v('boot.js'), v('app.css'), v('books.js'), v('app.js')];
