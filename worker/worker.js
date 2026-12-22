@@ -411,6 +411,14 @@ async function site(req, url, cfg) {
   const etag = cache === 'no-cache' && up.headers.get('ETag'), bare = (s) => (s || '').replace(/^W\//, '');
   if (etag) headers.ETag = etag;
   if (etag && bare(req.headers.get('If-None-Match')) === bare(etag)) return new Response(null, { status: 304, headers });
+  if (ext === 'html') {
+    // no-transform stops Cloudflare adding its analytics script to the page. That also turns off compression, so it's done here.
+    headers['Cache-Control'] = 'no-cache, no-transform';
+    if (req.method === 'GET' && /\bgzip\b/.test(req.cf?.clientAcceptEncoding ?? req.headers.get('Accept-Encoding') ?? '')) {
+      Object.assign(headers, { 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' });
+      return new Response(body.pipeThrough(new CompressionStream('gzip')), { headers, encodeBody: 'manual' });
+    }
+  }
   return new Response(req.method === 'HEAD' ? null : body, { headers });
 }
 
