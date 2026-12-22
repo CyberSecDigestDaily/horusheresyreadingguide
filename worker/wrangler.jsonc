@@ -1,0 +1,23 @@
+{
+  // Horus Heresy Reading Guide: site, passkey accounts and sync.
+  // Live on https://horusheresyreadingguide.co.uk (www redirects there).
+  "name": "horus-heresy-reading-guide",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "horusheresyreadingguide.co.uk", "custom_domain": true },
+    { "pattern": "www.horusheresyreadingguide.co.uk", "custom_domain": true }
+  ],
+  "durable_objects": { "bindings": [{ "name": "READERS", "class_name": "Reader" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reader"] }],
+  "ratelimits": [
+    { "name": "PASSKEY_LIMIT", "namespace_id": "4101", "simple": { "limit": 30, "period": 60 } },
+    { "name": "API_LIMIT", "namespace_id": "4102", "simple": { "limit": 120, "period": 60 } }
+  ],
+  // Errors only: visits are not logged.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
+  // One secret: CHALLENGE_KEY, a long random string that signs passkey challenges.
+  // npx wrangler secret put CHALLENGE_KEY
+}
